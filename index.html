@@ -4,127 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SastaSpot - Smart Shopping Deals</title>
+<title>SastaSpot - Best Shopping Deals</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#172033}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#171717}
 header{background:#111827;color:white;padding:18px}
-.logo{font-size:27px;font-weight:900;color:#ffca28}
+.logo{font-size:28px;font-weight:900;color:#ff9800}
 .logo span{color:white}
-header p{margin:5px 0;color:#cbd5e1}
-.search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:14px;font-size:16px}
-nav{display:flex;gap:10px;overflow:auto;padding:14px;background:white}
-nav a{white-space:nowrap;text-decoration:none;background:#f0f2f7;padding:10px 15px;border-radius:20px;color:#222;font-weight:bold}
-.hero{margin:16px;background:linear-gradient(130deg,#171d32,#6244d9);color:white;padding:25px;border-radius:20px}
-.hero h1{font-size:28px;margin:5px 0}
-.hero p{color:#e0d9ff}
-.tag{color:#ffce38;font-weight:bold}
-section{padding:12px 16px}
-h2{font-size:21px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;border-radius:15px;padding:13px;box-shadow:0 3px 12px #00008}
-.pic{height:105px;border-radius:12px;background:#edf0f7;display:flex;align-items:center;justify-content:center;font-size:48px}
-.card h3{font-size:15px;margin:10px 0}
-.card p{color:#6b7280;font-size:13px}
-.btn{display:block;text-align:center;text-decoration:none;background:#ffca28;color:#161616;padding:11px;border-radius:10px;font-weight:bold;margin-top:10px}
-footer{background:#111827;color:#d1d5db;text-align:center;padding:24px;margin-top:20px}
+header p{color:#ccc;margin:6px 0 15px}
+.search input{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px}
+.categories{display:flex;gap:10px;overflow:auto;padding:14px}
+.categories button{border:0;background:white;padding:12px 18px;border-radius:25px;white-space:nowrap}
+.banner{margin:12px;background:#ffb000;padding:25px;border-radius:18px}
+.banner h1{font-size:28px;margin:5px 0}
+.banner p{line-height:1.5}
+.banner button{background:#111;color:white;border:0;padding:13px 20px;border-radius:25px}
+h2{padding:0 15px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;border-radius:15px;padding:12px;box-shadow:0 2px 8px #ddd}
+.pic{height:120px;background:#f0f0f0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:15px;min-height:35px}
+.price{font-weight:bold;font-size:19px}
+.old{color:#888;text-decoration:line-through;font-size:13px}
+.buy{display:block;text-align:center;background:#111;color:white;text-decoration:none;padding:11px;border-radius:10px;margin-top:10px}
+footer{text-align:center;background:#111;color:white;padding:25px;margin-top:20px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">Sasta<span>Spot</span> 🛍️</div>
-<p>Smart shopping. Sahi price. Best deals.</p>
-<input class="search" id="search" placeholder="Search clothes, shoes, grocery..." oninput="searchItems()">
+<div class="logo">Sasta<span>Spot</span></div>
+<p>Smart Shopping • Best Deals • Big Savings</p>
+<div class="search">
+<input id="search" placeholder="Search products..." oninput="filterProducts()">
+</div>
 </header>
 
-<nav>
-<a href="#all">🏠 All Deals</a>
-<a href="#clothes">👕 Clothes</a>
-<a href="#shoes">👟 Shoes</a>
-<a href="#grocery">🛒 Grocery</a>
-<a href="#deals">🔥 Offers</a>
-</nav>
-
-<div class="hero">
-<span class="tag">WELCOME TO SASTASPOT</span>
-<h1>Best deals.<br>Less price.</h1>
-<p>Discover shopping deals in one place.</p>
+<div class="categories">
+<button onclick="showCategory('All')">All</button>
+<button onclick="showCategory('Fashion')">Fashion</button>
+<button onclick="showCategory('Shoes')">Shoes</button>
+<button onclick="showCategory('Grocery')">Grocery</button>
+<button onclick="showCategory('Electronics')">Electronics</button>
 </div>
 
-<section id="all">
-<h2>🔥 Explore Categories</h2>
-<div class="grid">
-<div class="card" id="clothes">
-<div class="pic">👕</div>
-<h3>Fashion & Clothes</h3>
-<p>Explore trending fashion deals</p>
-<a class="btn" href="#deals">Explore</a>
-</div>
-<div class="card" id="shoes">
-<div class="pic">👟</div>
-<h3>Shoes & Sneakers</h3>
-<p>Find your favourite footwear</p>
-<a class="btn" href="#deals">Explore</a>
-</div>
-<div class="card" id="grocery">
-<div class="pic">🛒</div>
-<h3>Grocery</h3>
-<p>Daily essentials & savings</p>
-<a class="btn" href="#deals">Explore</a>
-</div>
-<div class="card" id="deals">
-<div class="pic">🏷️</div>
-<h3>Today's Deals</h3>
-<p>Offers and exciting discounts</p>
-<a class="btn" href="#products">Explore</a>
-</div>
-</div>
+<section class="banner">
+<h1>Shop Smart, Save Big!</h1>
+<p>Discover amazing deals on fashion, shoes, grocery, electronics and more.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Explore Deals</button>
 </section>
 
-<section id="products">
-<h2>✨ Popular Picks</h2>
-<div class="grid">
-<div class="card">
-<div class="pic">🎧</div>
-<h3>Trending Gadgets</h3>
-<p>Find popular products & deals</p>
-<a class="btn" href="https://www.flipkart.com/" target="_blank">Find Deals</a>
-</div>
-<div class="card">
-<div class="pic">👗</div>
-<h3>Fashion Finds</h3>
-<p>Style picks for every day</p>
-<a class="btn" href="https://www.meesho.com/" target="_blank">Find Deals</a>
-</div>
-<div class="card">
-<div class="pic">👞</div>
-<h3>Footwear Deals</h3>
-<p>Discover shoes & sandals</p>
-<a class="btn" href="https://www.ajio.com/" target="_blank">Find Deals</a>
-</div>
-<div class="card">
-<div class="pic">🥫</div>
-<h3>Daily Essentials</h3>
-<p>Shop your everyday needs</p>
-<a class="btn" href="https://www.flipkart.com/" target="_blank">Find Deals</a>
-</div>
-</div>
-</section>
+<h2>🔥 Top Deals</h2>
+<div class="products" id="products"></div>
 
 <footer>
-<h3>SastaSpot 🛍️</h3>
+<h2>SastaSpot 🛍️</h2>
 <p>Smart Shopping Starts Here</p>
-<p>Deals from popular shopping platforms</p>
+<p>Find deals from popular shopping platforms.</p>
 <p>© 2026 SastaSpot</p>
 </footer>
 
 <script>
-function searchItems(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
-});
+const items=[
+{name:"Stylish T-Shirt",category:"Fashion",price:299,old:599,emoji:"👕",link:"#"},
+{name:"Trendy Sneakers",category:"Shoes",price:799,old:1499,emoji:"👟",link:"#"},
+{name:"Smart Watch",category:"Electronics",price:999,old:1999,emoji:"⌚",link:"#"},
+{name:"Daily Grocery Pack",category:"Grocery",price:199,old:299,emoji:"🛒",link:"#"},
+{name:"Fashion Backpack",category:"Fashion",price:499,old:899,emoji:"🎒",link:"#"},
+{name:"Wireless Earbuds",category:"Electronics",price:599,old:1299,emoji:"🎧",link:"#"}
+];
+
+function render(list){
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="card">
+<div class="pic">${p.emoji}</div>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<div class="old">₹${p.old}</div>
+<a class="buy" href="${p.link}">View Deal</a>
+</div>`).join("");
 }
+
+function showCategory(c){
+render(c==="All"?items:items.filter(p=>p.category===c));
+}
+
+function filterProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+render(items.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+}
+render(items);
 </script>
 </body>
 </html>
